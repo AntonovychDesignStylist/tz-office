@@ -1,279 +1,192 @@
-<title>ТЗ Асель 2 · Депутатский</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТЗ дизайнеру · Офис Фаруха</title>
+<meta name="description" content="Техническое задание для дизайнера интерьера офиса: пожелания заказчика по стилю, ориентирам и национальным мотивам. Страница в виде аккуратного брифа с крупным заголовком и пунктами. Другие названия: бриф, ТЗ на дизайн офиса.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Один слайд на экран: кадр вписан по высоте окна, листание стрелками, свайпом и кнопками */
-:root{
-  --bg:#F6F4F3; --card:#FFFFFF; --fg:#1F1919; --muted:#7D7474; --line:#E2DCDC;
-  --display:'Jost','Segoe UI',system-ui,sans-serif;
-  --body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
-  --chrome:128px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#131010; --card:#1B1717; --fg:#EDE8E8; --muted:#948B8B; --line:#2B2525; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#131010; --card:#1B1717; --fg:#EDE8E8; --muted:#948B8B; --line:#2B2525; color-scheme:dark;
-}
-html,body{height:100%;}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);
-  display:flex;flex-direction:column;overflow:hidden;}
-
-header{background:var(--card);border-bottom:1px solid var(--line);flex:0 0 auto;}
-.bar{max-width:1600px;margin:0 auto;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:10px;display:flex;align-items:baseline;gap:12px;}
-.name{font-family:var(--display);font-weight:600;font-size:.92rem;margin:0;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sub{font-size:.78rem;color:var(--muted);white-space:nowrap;}
-.mark{margin-left:auto;font-family:var(--display);font-weight:500;font-size:.66rem;
-  letter-spacing:.22em;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
-
-.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:12px;}
-.frame{position:relative;aspect-ratio:16/9;
-  width:min(100%, 1600px, calc((100dvh - var(--chrome)) * 1.7778));
-  background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;}
-.frame img{display:block;width:100%;height:100%;object-fit:contain;}
-.frame video{position:absolute;width:100%;height:100%;object-fit:cover;background:#000;border:0;}
-
-.hot{position:absolute;z-index:3;display:block;border-radius:2px;
-  transition:background .15s;}
-.hot:hover{background:rgba(60,58,57,.06);}
-.hot:focus-visible{outline:2px solid var(--fg);outline-offset:2px;}
-.sound{position:absolute;right:14px;bottom:14px;z-index:3;border:0;cursor:pointer;
-  font-family:var(--display);font-size:.7rem;letter-spacing:.08em;
-  padding:7px 12px;border-radius:999px;color:#fff;background:rgba(20,16,16,.62);}
-
-.controls{flex:0 0 auto;background:var(--card);border-top:1px solid var(--line);
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
-  display:flex;align-items:center;justify-content:center;gap:14px;}
-.nav{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);
-  background:transparent;color:var(--fg);cursor:pointer;font-size:1.1rem;line-height:1;
-  display:grid;place-items:center;}
-.nav:hover:not(:disabled){background:var(--bg);}
-.nav:disabled{opacity:.3;cursor:default;}
-.nav:focus-visible,.sound:focus-visible{outline:2px solid var(--fg);outline-offset:2px;}
-.count{font-family:var(--display);font-size:.84rem;color:var(--muted);
-  font-variant-numeric:tabular-nums;min-width:86px;text-align:center;}
-.count b{color:var(--fg);font-weight:600;}
-.caption{font-size:.8rem;color:var(--muted);max-width:40ch;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-@media (max-width:720px){ .caption{display:none;} .mark{display:none;} .sub{display:none;} }
-
-/* телефон в горизонтали: слайд во весь экран, управление поверх него */
-@media (orientation:landscape) and (max-height:560px){
-  header{display:none;}
-  .stage{padding-block:0;padding-left:0;padding-right:0;}
-  .frame{border:0;border-radius:0;width:min(100%, calc(100dvh * 1.7778));}
-  .controls{position:fixed;left:0;right:0;bottom:0;z-index:5;
-    background:transparent;border:0;pointer-events:none;
-    padding-block:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
-  .controls > *{pointer-events:auto;}
-  .nav,.fs{background:rgba(20,16,16,.55);color:#fff;border-color:transparent;backdrop-filter:blur(6px);}
-  .nav:hover:not(:disabled){background:rgba(20,16,16,.75);}
-  .count{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);}
-  .count b{color:#fff;}
-}
-:fullscreen .stage{padding-block:0;}
-:fullscreen header{display:none;}
-.fs{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);
-  background:transparent;color:var(--fg);cursor:pointer;font-size:1rem;line-height:1;
-  display:grid;place-items:center;}
-.fs:hover{background:var(--bg);}
-.fs:focus-visible{outline:2px solid var(--fg);outline-offset:2px;}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1a1a);--ink:light-dark(#1d1b1b,#f1eeea);--mute:light-dark(#6f6a66,#a9a39d);--band:light-dark(#3b3838,#2a2828);--acc:light-dark(#a8784c,#d0a77d);--line:light-dark(#e6e1dc,#3a3736);--cv:light-dark(#50545c,#c9ccd2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI","Open Sans",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.cover{background:var(--bg);color:var(--cv);min-height:min(92vh,760px);display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.cover .wrap{width:100%;padding-top:56px;padding-bottom:56px}
+.cover h1{font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-weight:400;font-size:clamp(32px,5.4vw,58px);line-height:1.1;margin:0 0 clamp(60px,14vh,150px);letter-spacing:0}
+.team{list-style:none;margin:0 0 clamp(50px,12vh,120px);padding:0 0 0 4px;font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-size:17px;line-height:2.4}
+.date{padding-left:4px;font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-size:21px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 36px;color:var(--cv)}
+.list{list-style:none;margin:0;padding:0;font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--cv);max-width:900px}
+.list li{margin:0 0 22px}
+.list li::before{content:"-"}
+.ph{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:12px;margin:4px 0 22px}
+.pg{display:block;width:100%;max-width:1240px;margin:0 auto;height:auto}
+.note{font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-weight:700;font-size:clamp(24px,3.2vw,36px);line-height:1.25;color:var(--cv);margin:0 0 40px;max-width:900px}
+.cap{font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.3;color:var(--cv);margin:0 0 32px;max-width:900px}
+.hint{display:flex;align-items:center;gap:12px;font-size:18px;color:var(--cv);margin:-12px 0 28px}
+.hint span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--cv);color:var(--bg);font-size:15px;padding-left:3px;flex:none}
+.md{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.md img,.md video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+@media(max-width:640px){.md{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bbt{min-height:min(92vh,760px);display:flex;align-items:center}
+.bbt h2{font-size:clamp(44px,8vw,96px);margin:0}
+.bbd{margin:32px 0 0;max-width:780px;font-size:20px;line-height:1.55;color:var(--cv)}
+.bb img{display:block;width:100%;height:auto;margin:0 0 24px}
+.ex{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:4px 0 0}
+.ex img{width:260px;max-width:calc(50% - 6px);height:auto;display:block}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.side .ex{margin:0}
+.side .ex img{width:100%;max-width:none}
+.side .list li{margin:0}
+.two{display:flex;gap:24px;align-items:flex-start;margin:4px 0 0}
+.two figure{margin:0;flex:var(--ar) 1 0;width:0;min-width:0}
+.row{display:flex;gap:12px;margin:4px 0 0}
+.row img{flex:var(--ar) 1 0;width:0;min-width:0;height:auto;display:block}
+.row.sm{max-width:520px}
+.smc{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.two img{width:100%;height:auto;display:block}
+.two figcaption{margin:14px 0 0;font-size:18px;line-height:1.5;color:var(--cv)}
+@media(max-width:700px){.side{grid-template-columns:1fr;gap:20px}}
+.lnk{font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.3;color:var(--cv);margin:0}
+.url{margin:10px 0 0;font-size:16px;line-height:1.4}
+.url a{color:light-dark(#1f9d55,#4cc38a);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.ph img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
 </style>
+</head>
+<body>
+<header class="cover"><div class="wrap">
+<h1>Астана-Сайфулла, Фарух-Офис DIA 3</h1>
+<ul class="team">
+<li>Дизайнер:</li>
+<li>Куратор: Юлия</li>
+<li>Архитектор: Майя</li>
+<li>Стилист: Анастасия</li>
+</ul>
+<div class="date">26.12.2026</div>
+</div></header>
 
-<header id="head">
-  <div class="bar">
-    <p class="name">Астана — Асель, Нурлан · ДНД</p>
-    <span class="sub">ТЗ АСЕЛЬ 2 · стилистика · 52 слайда · 12.11.2026</span>
-    <span class="mark">Antonovych</span>
-  </div>
-</header>
-
-<div class="stage">
-  <div class="frame" id="frame">
-    <img id="shot" alt="">
-  </div>
+<main class="wrap">
+<section class="ls"><p class="lnk">Ссылка на проект</p><p class="url"><a href="https://drive.google.com/drive/folders/1_dOgIEygWCtzV7IM-cvuJUOAJ11GnBiy?usp=sharing" target="_blank" rel="noopener">https://drive.google.com/drive/folders/1_dOgIEygWCtzV7IM-cvuJUOAJ11GnBiy?usp=sharing</a></p></section>
+<section id="wishes">
+<h2>Пожелания заказчика</h2>
+<ul class="list">
+<li>Слова заказчика: «Дизайн современный. Больше белого. Больше дерева. Растений. Уют хочется.»</li>
+<li>Ориентир: заказчику понравился его нынешний офис и наш офис. По планировке можем ориентироваться на офис компании «Свой дом», дизайн должен быть намного лучше.</li>
+<li>Главная цель: офис должен вызывать желание вернуться.</li>
+<li>Казахские мотивы: хочется использовать их много. Юрта, орнаменты.</li>
+<li>Любят плавные скругленные «засмузенные» формы.</li>
+<li>Портреты Абая, как в офисе DIA, заказчику очень понравились. Он хочет что-то такое же. Майя предлагает надписи из Сорокового «Слова назидания», книга у неё есть.</li>
+</ul>
+<div class="ph"><img src="abai1.jpg" alt="Барельеф Абая в офисе DIA"><img src="abai2.jpg" alt="Барельеф Абая в офисе DIA"></div>
+</section>
+<section id="tambur">
+<ul class="list">
+<li>Маленький входной тамбур выделить цветом, создать нестандартный эффект: уютный, манящий. По тому же принципу, как мы делали в ресторане DIO: выделить цветом, придумать что-то интересное.</li>
+</ul>
+<div class="row sm"><img style="--ar:0.7814" src="dio1.jpg" alt="Пример: тамбур ресторана DIO"><img style="--ar:0.8006" src="dio2.jpg" alt="Пример: тамбур ресторана DIO"></div>
+<p class="smc">Пример, не референс.</p>
+</section>
+<section id="glass">
+<ul class="list">
+<li>Нравится идея матового стекла, на котором можно написать основные идеи из брендбука о символе магнита. Поставить его на фоне тонированной световой стены.</li>
+</ul>
+<div class="two">
+<figure style="--ar:0.7503"><img src="glass1.jpg" alt="Пример: матовое стекло на фоне световой стены"><figcaption>Пример: матовое стекло с надписями на фоне тонированной световой стены цвета бургунди из брендбука.</figcaption></figure>
+<figure style="--ar:0.5625"><img src="glass2.jpg" alt="Варианты цветов тонировочной плёнки"><figcaption>Варианты цветов для тонирования, из предложенных лучше выбрать цвет бургунди.</figcaption></figure>
 </div>
-
-<div class="controls">
-  <button class="nav" id="prev" type="button" aria-label="Предыдущий слайд">‹</button>
-  <span class="count"><b id="cur">1</b> / 52</span>
-  <button class="nav" id="next" type="button" aria-label="Следующий слайд">›</button>
-  <span class="caption" id="caption"></span>
-  <button class="fs" id="fs" type="button" aria-label="Во весь экран" title="Во весь экран">⛶</button>
+</section>
+<section id="vibia" class="side">
+<div class="ex"><img src="vibia1.jpg" alt="Пример: подвесные светильники-панели"></div>
+<ul class="list">
+<li>Нравятся светильники Vibia, возможно к ним аккуратно можно добавить национальные мотивы.</li>
+</ul>
+</section>
+<section id="reception" class="side">
+<div class="ex"><img src="reception1.jpg" alt="Пример: стойка ресепшн с цветочной композицией"></div>
+<ul class="list">
+<li>Возможно, на стойке ресепшн рассмотреть место для вазы с цветами: в пожеланиях заказчика было больше растений, он любит живые растения. Предусматривать место для вазы с цветочной композицией или бонсая.</li>
+</ul>
+</section>
+<section id="kids">
+<ul class="list">
+<li>Если в планировке найдется место для игровой детской зоны, декор желательно такой, чтобы отражал тему дома, можно с кубиками, чтобы строить домик.</li>
+</ul>
+<div class="row"><img style="--ar:0.8007" src="kids1.jpg" alt="Пример: детская зона с полками-домиками"><img style="--ar:0.5625" src="kids2.jpg" alt="Пример: стол с кубиками для постройки домика"><img style="--ar:0.8086" src="kids3.jpg" alt="Пример: детская зона с домиками и пуфами-кубиками"></div>
+</section>
+<section id="maket">
+<ul class="list">
+<li>Для макета нравится идея сделать его многоуровневым: это будет нестандартно, так как обычно такие макеты плоские.</li>
+</ul>
+<div class="row"><img style="--ar:0.5625" src="maket1.jpg" alt="Пример: многоуровневая композиция с деревом и сиденьями"><img style="--ar:0.8173" src="maket2.jpg" alt="Пример: макет жилого комплекса в офисе продаж"></div>
+</section>
+<section id="keram" class="side">
+<div class="ex"><img src="keram1.jpg" alt="Пример: светлый керамогранит на полу и стенах"></div>
+<ul class="list">
+<li>По керамограниту нравится идея светлого материала, который будет выглядеть бесшовным и сольётся с частями стен, создавая ощущение единого целого со стенами.</li>
+</ul>
+</section>
+<section id="peregov" class="side">
+<div class="ex"><img src="peregov1.jpg" alt="Референс: переговорные с круглыми перегородками и деревом"></div>
+<ul class="list">
+<li>Для небольших переговорных нравится в этом референсе уют, дерево, нестандартная форма перегородок, там хочется оставаться.</li>
+</ul>
+</section>
+<section id="barrause" class="side">
+<div class="ex"><img src="barausse1.jpg" alt="Референс: скругленные стеклянные перегородки"></div>
+<ul class="list">
+<li>Нравится идея скругленных перегородок Barrause.</li>
+</ul>
+</section>
+<section id="palette"><p class="note">В конце документа приведен брендбук, изучить его и использовать.</p><img class="pg" src="palette.jpg" alt="Палитра: цвет и материал — Вишня, Пудра, Платина, Фарфор"></section>
+<section id="bamboo">
+<p class="cap">Приветствуется использовать бамбуковые панели, в том числе с текстурой под ткань.</p>
+<p class="hint"><span>▶</span>Видео проигрываются прямо здесь: нажмите на кнопку Play в кадре.</p>
+<div class="md">
+<video id="v1" src="bam1_0.mp4" data-parts="bam1_0.mp4,bam1_1.mp4,bam1_2.mp4,bam1_3.mp4,bam1_4.mp4,bam1_5.mp4" poster="bam1_p.jpg" controls playsinline preload="metadata"></video>
+<img src="bam2.jpg" alt="Бамбуковые панели в салоне" loading="lazy">
+<img src="bam3.jpg" alt="Бамбуковые панели в салоне" loading="lazy">
+<video src="bam4.mp4" poster="bam4_p.jpg" controls playsinline preload="metadata"></video>
+<video src="bam5.mp4" poster="bam5_p.jpg" controls playsinline preload="metadata"></video>
+<img src="bam6.jpg" alt="Визитка Marmarill Decor, бамбуковые панели" loading="lazy">
 </div>
+</section>
+<section class="ls"><p class="lnk">Референсы от Юлии</p><p class="url"><a href="https://drive.google.com/drive/folders/1EOLy_m0e5cPDlm9uGC0x4RbBIpYt9SFQ?usp=sharing" target="_blank" rel="noopener">https://drive.google.com/drive/folders/1EOLy_m0e5cPDlm9uGC0x4RbBIpYt9SFQ?usp=sharing</a></p></section>
+<section id="buklet" class="side">
+<div class="ex"><img src="buklet1.jpg" alt="Буклет с национальной темой: наскальные рисунки на медном фоне"></div>
+<ul class="list">
+<li>Понравилось в буклете, как красиво подана национальная тема.</li>
+</ul>
+</section>
+<section class="bbt" id="brandbook"><div><h2>Брендбук</h2><p class="bbd">Готовый брендбук компании был предоставлен заказчиком. Нам нравятся в нём и прописанные идеи, и заложенные материалы и цвета. Хотелось бы добавить к этим материалам дерево, как и просил заказчик, и зелёные растения.</p></div></section>
+<section class="bb">
+<img src="bb-01.jpg" alt="Брендбук, страница 1" loading="lazy">
+<img src="bb-02.jpg" alt="Брендбук, страница 2" loading="lazy">
+<img src="bb-03.jpg" alt="Брендбук, страница 3" loading="lazy">
+<img src="bb-04.jpg" alt="Брендбук, страница 4" loading="lazy">
+<img src="bb-05.jpg" alt="Брендбук, страница 5" loading="lazy">
+<img src="bb-06.jpg" alt="Брендбук, страница 6" loading="lazy">
+<img src="bb-07.jpg" alt="Брендбук, страница 7" loading="lazy">
+<img src="bb-08.jpg" alt="Брендбук, страница 8" loading="lazy">
+<img src="bb-09.jpg" alt="Брендбук, страница 9" loading="lazy">
+<img src="bb-10.jpg" alt="Брендбук, страница 10" loading="lazy">
+<img src="bb-11.jpg" alt="Брендбук, страница 11" loading="lazy">
+<img src="bb-12.jpg" alt="Брендбук, страница 12" loading="lazy">
+</section>
+</main>
+
+
+
 
 <script>
-const TOTAL = 52;
-const VIDEOS = {
-  34: {src:'slides/v1.mp4', css:'left:51.63%;top:0%;width:31.73%;height:100%'},
-  35: {src:'slides/v2.mp4', css:'left:60.00%;top:0%;width:31.64%;height:100%'},
-  39: {src:'slides/v3.mp4', css:'left:54.01%;top:0%;width:45.05%;height:100%'},
-  44: {src:'slides/v4.mp4', css:'left:62.66%;top:0%;width:31.83%;height:100%'}
-};
-const PLANS = { 12:'slides/plan-1.jpg', 13:'slides/plan-2.jpg' };
-const SECTIONS = [
-  [1,1,'Обложка'],
-  [2,7,'Экстерьер'],
-  [8,11,'Гостиная, столовая'],
-  [12,12,'План 1 этажа'],
-  [13,13,'План 2 этажа'],
-  [14,16,'Дизайн лестниц'],
-  [17,22,'Варианты лифтов'],
-  [23,29,'Дизайн лестниц'],
-  [30,33,'Перила в стене'],
-  [34,34,'Холлы, гостиная, столовая'],
-  [35,38,'Кухня'],
-  [39,42,'Гостиная, столовая'],
-  [43,43,'Спальня'],
-  [44,51,'Санузлы'],
-  [52,52,'Проекты студии']
-];
-function ALT(n){ for (const [a,b,t] of SECTIONS) if (n >= a && n <= b) return t; return 'Слайд ' + n; }
-
-
-const PROJECTS = [
-  ['Марат реализация','https://drive.google.com/drive/folders/1tJLJOkHy_5rJ7szYNlNCARmGt8clomL3?usp=sharing'],
-  ['Суйындык','https://drive.google.com/drive/folders/1S17B6MzltIoGrge_k1bxZKo0-0UbUtLD?usp=sharing'],
-  ['Dream house','https://drive.google.com/drive/folders/1R0U8sXydasGitmC-7xveDuCk0B_Aku-O?usp=sharing'],
-  ['Александра Lumiere','https://drive.google.com/drive/folders/1pEULOLSkRt_pSFD-2-hDvXmrzFsmRZvo?usp=sharing'],
-  ['Василий фото видео','https://drive.google.com/drive/folders/1Sdi8rg8wFbBWDevnV4qzrlFCVkTX-JMT?usp=sharing'],
-  ['District 1','https://drive.google.com/drive/folders/17XkW6Aq1Yl2P0lZvsVGsORjPOBZQSniy?usp=sharing'],
-  ['Miami','https://drive.google.com/drive/folders/1cu3xbz2lQnlXHQSa1ksaMcE9-2y7Ppmg?usp=sharing'],
-  ['Sobha Villa','https://drive.google.com/drive/folders/11G6cmW6y1nmMlhD_xzF2QpHxqsByhRXt?usp=sharing'],
-  ['Almaty Elena интерьер','https://drive.google.com/drive/folders/15xVB6zlPMj73bLxxpE4a0-A22ZsoCFZr?usp=sharing'],
-  ['Bvlgari','https://drive.google.com/drive/folders/1a3qFnk8M1NLolAwulAH1nn8XA1GTxRC9?usp=sharing'],
-  ['Emerald Hills','https://drive.google.com/drive/folders/1l_rnQUe6Ta7BYfkn4hWlFHspruP-9js2?usp=sharing']
-];
-const LINK_SLIDE = 52, L_X0 = 30.0, L_W = 40.0, L_TOP = 10.5, L_STEP = (92.5 - 10.5) / 11;
-function addLinks(){
-  PROJECTS.forEach((p, n) => {
-    const a = document.createElement('a');
-    a.className = 'hot';
-    a.href = p[1]; a.target = '_blank'; a.rel = 'noopener';
-    a.title = p[0]; a.setAttribute('aria-label', p[0]);
-    a.style.cssText = 'left:' + L_X0 + '%;top:' + (L_TOP + n * L_STEP) + '%;width:' + L_W + '%;height:' + (L_STEP * 0.8) + '%';
-    frame.append(a);
-  });
-}
-const pad = n => String(n).padStart(2, '0');
-const head = document.getElementById('head');
-const shot = document.getElementById('shot');
-const frame = document.getElementById('frame');
-const curEl = document.getElementById('cur');
-const capEl = document.getElementById('caption');
-const prevBtn = document.getElementById('prev');
-const nextBtn = document.getElementById('next');
-let i = 1, media = null;
-
-function clearMedia(){
-  frame.querySelectorAll('a.sound, a.hot').forEach(a => a.remove());
-  if (!media) return;
-  media.video.pause();
-  media.video.remove();
-  media = null;
-}
-
-function sizeChrome(){
-  const overlay = matchMedia('(orientation:landscape) and (max-height:560px)').matches;
-  const ctl = document.querySelector('.controls');
-  const h = overlay ? 0
-    : (head.hidden ? 0 : head.offsetHeight) + ctl.offsetHeight + 26;
-  document.documentElement.style.setProperty('--chrome', h + 'px');
-}
-
-function show(n){
-  i = Math.min(TOTAL, Math.max(1, n));
-  clearMedia();
-  head.hidden = i !== 1;
-  sizeChrome();
-  shot.src = 'slides/s-' + pad(i) + '.jpg';
-  shot.alt = ALT(i);
-  curEl.textContent = i;
-  capEl.textContent = ALT(i);
-  prevBtn.disabled = i === 1;
-  nextBtn.disabled = i === TOTAL;
-  const v = VIDEOS[i];
-  if (v){
-    const el = document.createElement('video');
-    el.src = v.src; el.muted = true; el.loop = true; el.playsInline = true;
-    el.setAttribute('playsinline',''); el.setAttribute('muted','');
-    el.style.cssText = v.css;
-    el.volume = 0;
-    frame.append(el);
-    media = {video: el};
-    el.play().catch(() => {});
-  }
-  if (i === LINK_SLIDE) addLinks();
-  if (PLANS[i]){
-    const a = document.createElement('a');
-    a.className = 'sound'; a.textContent = 'ПЛАН ЦЕЛИКОМ';
-    a.href = PLANS[i]; a.target = '_blank'; a.rel = 'noopener';
-    a.style.textDecoration = 'none';
-    frame.append(a);
-  }
-  for (const d of [1, -1]){
-    const m = i + d;
-    if (m >= 1 && m <= TOTAL) { const p = new Image(); p.src = 'slides/s-' + pad(m) + '.jpg'; }
-  }
-  if (location.hash !== '#' + i) history.replaceState(null, '', '#' + i);
-}
-
-prevBtn.addEventListener('click', () => show(i - 1));
-nextBtn.addEventListener('click', () => show(i + 1));
-
-addEventListener('keydown', e => {
-  if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
-  switch (e.key){
-    case 'ArrowRight': case 'PageDown': case ' ': show(i + 1); e.preventDefault(); break;
-    case 'ArrowLeft':  case 'PageUp':            show(i - 1); e.preventDefault(); break;
-    case 'Home': show(1); e.preventDefault(); break;
-    case 'End':  show(TOTAL); e.preventDefault(); break;
-  }
-});
-
-let x0 = null, y0 = null;
-frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
-frame.addEventListener('touchend', e => {
-  if (x0 === null) return;
-  const dx = e.changedTouches[0].clientX - x0;
-  const dy = e.changedTouches[0].clientY - y0;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
-  x0 = y0 = null;
-}, {passive:true});
-
-const fsBtn = document.getElementById('fs');
-const canFS = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-if (!canFS) fsBtn.hidden = true;
-fsBtn.addEventListener('click', () => {
-  const el = document.documentElement;
-  const on = document.fullscreenElement || document.webkitFullscreenElement;
-  if (on) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
-  else { (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch(() => {}); }
-});
-for (const ev of ['fullscreenchange','webkitfullscreenchange'])
-  addEventListener(ev, () => { setTimeout(sizeChrome, 60); });
-
-addEventListener('resize', sizeChrome);
-addEventListener('orientationchange', () => setTimeout(sizeChrome, 120));
-
-const start = parseInt((location.hash || '').slice(1), 10);
-show(Number.isInteger(start) && start >= 1 && start <= TOTAL ? start : 1);
-addEventListener('hashchange', () => {
-  const n = parseInt(location.hash.slice(1), 10);
-  if (Number.isInteger(n) && n !== i) show(n);
+document.querySelectorAll('video[data-parts]').forEach(function(v){
+var parts=v.dataset.parts.split(','),i=0;
+v.addEventListener('ended',function(){if(i<parts.length-1){i++;v.src=parts[i];v.play();}else{i=0;v.src=parts[0];}});
+v.addEventListener('timeupdate',function(){if(i<parts.length-1&&v.duration-v.currentTime<5&&!v.dataset['pre'+i]){v.dataset['pre'+i]=1;fetch(parts[i+1]).catch(function(){});}});
 });
 </script>
+</body>
+</html>
